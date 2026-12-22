@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: "zqa-web"
+  namespace: "argocd"
+spec:
+  project: "default"
+  source:
+    repoURL: "https://github.com/zayan3324/zqa-gitops-fixture"
+    targetRevision: "main"
+    path: "apps/zqa-web"
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: "zqa-gitops"
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
